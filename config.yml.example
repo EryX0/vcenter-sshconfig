@@ -1,0 +1,21 @@
+vcenters:
+  - env: prod
+    server: "your_production_vcenter_host"
+    username: "readonlyuser"
+    password: "password"
+    datacenter: "prod-dc"
+    folder: "snapptrip-servers"     #folder to look for in vms, could be empty too.
+    excluded_folders:               #list of folders you dont want vms in them included in your config.
+      - "powered-off-servers"
+      - "soc-servers"
+    proxyjump: "prod-jump-host"         #for bastion, will be included for all hosts in this env.
+
+  - env: beta
+    server: "your_beta_vcenter_host"
+    username: "readonlyuser"
+    password: "somepassword"
+    datacenter: "beta-Datacenter"
+    folder: ""
+    excluded_folders:
+      - "foobar-folders"
+    proxyjump: "beta-jump-host"
